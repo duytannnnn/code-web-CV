@@ -131,7 +131,7 @@
 	<!-- js-files -->
 	<!-- jquery -->
 	<script src="js/jquery-2.2.3.min.js"></script>
-	<!-- //jquery -->
+	<!-- //jquery -->  
 
 	<!-- nav smooth scroll -->
 	<script>
