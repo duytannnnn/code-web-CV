@@ -50,13 +50,13 @@
 						<h3 class="text-white font-weight-bold mb-3">Danh mục</h3>
 						<ul>
 							<li class="mb-3">
-								<a href="#1">Quần áo Châu Âu</a>
+								<a href="#1">Module mở rộng</a>
 							</li>
 							<li class="mb-3">
-								<a href="#1">Quần áo Châu Á</a>
+								<a href="#1">Cảm biến</a>
 							</li>
 							<li class="mb-3">
-								<a href="#1">Quần áo Châu Mỹ</a>
+								<a href="#1">Bán dẫn & điều khiển</a>
 							</li>
 						
 						</ul>
@@ -87,9 +87,9 @@
 						<h3 class="text-white font-weight-bold mb-3">Liên hệ</h3>
 						<ul>
 							<li class="mb-3">
-								<i class="fas fa-map-marker"></i> Bắc Từ Liêm, Hà Nội</li>
+								<i class="fas fa-map-marker"></i> TP.Hồ ChíMinh</li>
 							<li class="mb-3">
-								<i class="fas fa-mobile"></i> 0962384503 </li>
+								<i class="fas fa-mobile"></i> 0906356438 </li>
 							<li class="mb-3">
 								<i class="fas fa-envelope-open"></i>
 								<a href="mailto:example@mail.com">ptashop@gmail.com</a>
@@ -144,7 +144,7 @@
 	<!-- copyright -->
 	<div class="copy-right py-3">
 		<div class="container">
-			<p class="text-center text-white">© 2024 0962384503. Bản quyền | 0962384503
+			<p class="text-center text-white">© 2025. Bản quyền | 0906356438
 				<a href="#"></a>
 			</p>
 		</div>
