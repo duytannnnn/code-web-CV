@@ -1,69 +1,75 @@
 <?php
 include('../db/connect.php');
-?>
-<?php
 session_start();
-include('./common/checkLogin.php')
-?>
+include('./common/checkLogin.php');
 
-<?php
-
-if (isset($_SESSION['login_admin_id']) == false) {
-    echo "<script> alert('Bạn vẫn chưa đăng nhập, Vui lòng đăng nhập'); window.location.href = 'index.php'; </script>";
+if (!isset($_SESSION['login_admin_id'])) {
+    echo "<script>alert('Bạn vẫn chưa đăng nhập, vui lòng đăng nhập lại'); window.location.href='index.php';</script>";
     exit();
 }
 
-if (isset($_SESSION['login_email'])){
-    $tendangnhap = $_SESSION['login_email'];
-}
-
+$tendangnhap = $_SESSION['login_email'] ?? '';
 $errors = '';
 $thongBao = '';
 
 if (isset($_POST['doimatkhau'])) {
-    $matkhaucu = $_POST['matkhaucu'];
-    $matkhaumoi_1 = $_POST['matkhaumoi_1'];
-    $matkhaumoi_2 = $_POST['matkhaumoi_2'];
+    $matkhaucu = trim($_POST['matkhaucu'] ?? '');
+    $matkhaumoi_1 = trim($_POST['matkhaumoi_1'] ?? '');
+    $matkhaumoi_2 = trim($_POST['matkhaumoi_2'] ?? '');
 
-    $sql = "SELECT * FROM quanli_user WHERE user_email = ? AND user_password = ?";
+    // Lấy mật khẩu hiện tại từ bảng quanly_taikhoan
+    $sql = "SELECT user_password FROM quanly_taikhoan WHERE user_email = ? LIMIT 1";
     $stmt = $mysqli->prepare($sql);
-    $stmt->bind_param("ss", $tendangnhap, $matkhaucu); // 2 giá trị tương đương 2 dấu ? ở trên select
-    $stmt->execute();
+    if (!$stmt) {
+        $errors .= "Lỗi hệ thống (prepare): " . $mysqli->error . "<br>";
+    } else {
+        $stmt->bind_param("s", $tendangnhap);
+        $stmt->execute();
+        $result = $stmt->get_result();
 
-    $result = $stmt->get_result();
-    $row_count = $result->num_rows;
+        if ($row = $result->fetch_assoc()) {
+            $matkhau_hientai_db = $row['user_password'];
+            $stmt->close();
 
+            // So sánh mật khẩu cũ (MD5)
+            if (md5($matkhaucu) !== $matkhau_hientai_db) {
+                $errors .= "Mật khẩu cũ không đúng <br>";
+            }
 
-    if ($row_count == 0) {
-        $errors .= "Mật khẩu cũ sai <br>";
-    }
+            // Kiểm tra mật khẩu mới
+            if ($matkhaucu === $matkhaumoi_1) {
+                $errors .= "Mật khẩu mới không được giống mật khẩu cũ <br>";
+            }
 
-    if($matkhaucu == $matkhaumoi_1){
-        $errors .= "Mật khẩu mới không được giống mật khẩu cũ <br>";
-    }
+            if (strlen($matkhaumoi_1) < 4) {
+                $errors .= "Mật khẩu mới phải có ít nhất 4 ký tự <br>";
+            }
 
-    if (strlen($matkhaumoi_1) < 6) {
-        $errors .= "Mật khẩu mới phải trên 6 ký tự <br>";
-    }
+            if ($matkhaumoi_1 !== $matkhaumoi_2) {
+                $errors .= "Nhập lại mật khẩu không khớp <br>";
+            }
 
-    if ($matkhaumoi_1 != $matkhaumoi_2) {
-        $errors .= "Nhập lại mật khẩu không giống nhau <br>";
-    }
-
-    if($errors == '') {
-        $sql_update_password = "UPDATE quanli_user SET user_password = ? WHERE user_email = ?";
-        $stmt_update = $mysqli->prepare($sql_update_password);
-        $stmt_update -> bind_param("ss",$matkhaumoi_1 , $tendangnhap);
-        $stmt_update ->execute();
-
-        $thongBao = "Thay đổi mật khẩu thành công";
-
-        //Sau khi đổi mật khẩu đăng xuất
-        // unset($_SESSION['admin']);
-       
-        // unset($_SESSION['login_email']);
-        // unset($_SESSION['login_name']);
-        // unset($_SESSION['login_admin_id']);
+            // Cập nhật mật khẩu mới bằng MD5
+            if ($errors === '') {
+                $hashed_password = md5($matkhaumoi_1);
+                $sql_update = "UPDATE quanly_taikhoan SET user_password = ? WHERE user_email = ?";
+                $stmt_update = $mysqli->prepare($sql_update);
+                if (!$stmt_update) {
+                    $errors .= "Lỗi hệ thống (prepare update): " . $mysqli->error . "<br>";
+                } else {
+                    $stmt_update->bind_param("ss", $hashed_password, $tendangnhap);
+                    if ($stmt_update->execute()) {
+                        $thongBao = "Thay đổi mật khẩu thành công. Vui lòng đăng nhập lại.";
+                    } else {
+                        $errors .= "Lỗi khi cập nhật mật khẩu: " . $stmt_update->error . "<br>";
+                    }
+                    $stmt_update->close();
+                }
+            }
+        } else {
+            $stmt->close();
+            $errors .= "Không tìm thấy tài khoản <br>";
+        }
     }
 }
 ?>
@@ -72,187 +78,97 @@ if (isset($_POST['doimatkhau'])) {
 <!DOCTYPE html>
 <html lang="en">
 
-<?php
-include('./common/head.php')
-?>
+<?php include('./common/head.php'); ?>
 
 <body id="page-top">
+<div id="wrapper">
+    <?php include('./common/sidebar.php'); ?>
 
-    <!-- Page Wrapper -->
-    <div id="wrapper">
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+            <?php include('./common/topbar.php'); ?>
 
-        <!-- sidebar -->
-        <?php
-        include('./common/sidebar.php');
-        ?>
-
-        <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
-
-            <!-- Main Content -->
-            <div id="content">
-
-                <!-- Topbar -->
-                <?php
-                include('./common/topbar.php');
-                ?>
-
-                <!-- Begin Page Content -->
-                <div class="container-fluid">
-
-                    <!-- Page Heading -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">
-                                <a href="index.php">Dashboard</a>
-                                <span class="text-dark"> / </span>
-                                <a href="thongtinadmin.php">Hồ sơ</a>
-                                <span class="text-dark"> / Đổi mật khẩu</span>
-                            </h6>
-                        </div>
-
+            <div class="container-fluid">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <a href="index.php">Dashboard</a>
+                            <span class="text-dark"> / </span>
+                            <a href="thongtinadmin.php">Hồ sơ</a>
+                            <span class="text-dark"> / Đổi mật khẩu</span>
+                        </h6>
                     </div>
+                </div>
 
-                    <!-- Content Row -->
-                    <div>
-                        <div class="container">
-                            <!-- Outer Row -->
-                            <div class="row justify-content-center">
-                                <div class="col-xl-6 col-lg-6 col-md-4">
-                                    <div class="card o-hidden border-0 shadow-lg mb-5">
-                                        <div class="card-body p-0">
-                                            <!-- Nested Row within Card Body -->
-                                            <div class="row">
-                                                <div class="col-lg-12">
-                                                    <div class="p-5">
-                                                        <div class="text-center">
-                                                            <h1 class="h4 mb-2">Đổi mật khẩu</h1>
-                                                        </div>
-
-                                                        <?php
-                                                        if (isset($_SESSION['admin_home'])) {
-                                                        ?>
-                                                            <p class="h6 text-dark mb-4 text-center">Mật khẩu admin chỉ có thể thay đổi ở trang quản trị</p>
-                                                        <?php
-                                                        } else {
-
-                                                        ?>
-
-                                                            <p class="h6 text-dark mb-4 text-center">Vui lòng nhập đầy đủ thông tin cần thay đổi</p>
-                                                            <?php
-                                                            if ($errors != '') {
-                                                                echo '
-                                                                    <div class="alert alert-danger p-2"> 
-                                                                        ' . $errors . '
-                                                                    </div> 
-                                                                ';
-                                                            } elseif ($thongBao != '') {
-                                                                echo '
-                                                                    <div class="alert alert-primary p-2"> 
-                                                                        ' . $thongBao . '
-                                                                    </div> 
-                                                                ';
-                                                            }
-                                                            ?>
-
-                                                            <form action="" method="post">
-                                                                <div class="form-group">
-                                                                    <label for="">Email</label>
-                                                                    <input type="email" name="tendangnhap" value="<?php echo $tendangnhap ?>" disabled class="form-control">
-                                                                </div>
-                                                                <div class="form-group">
-                                                                    <label for="">Mật khẩu cũ</label>
-                                                                    <input type="password" name="matkhaucu" value="<?php if (isset($matkhaucu)) echo $matkhaucu ?>" class="form-control form-control-user" required>
-                                                                </div>
-                                                                <div class="form-group">
-                                                                    <label for="">Mật khẩu mới</label>
-                                                                    <input type="password" name="matkhaumoi_1" value="<?php if (isset($matkhaumoi_1)) echo $matkhaumoi_1 ?>" class="form-control form-control-user" required>
-                                                                </div>
-                                                                <div class="form-group">
-                                                                    <label for="">Nhập lại mật khẩu</label>
-                                                                    <input type="password" name="matkhaumoi_2" value="<?php if (isset($matkhaumoi_2)) echo $matkhaumoi_2 ?>" class="form-control form-control-user" required>
-                                                                </div>
-
-                                                                <!-- <input type="submit" name="doimatkhau" class="btn btn-primary btn-user btn-block" value="Đổi mật khẩu"> -->
-                                                                <?php
-                                                                if ($thongBao != '') {
-                                                                    echo '
-                                                <a href="index.php" class="btn btn-primary btn-user btn-block">Đến trang đăng nhập</a>
-                                                ';
-                                                                } else {
-                                                                    echo '
-                                                <input type="submit" name="doimatkhau" class="btn btn-primary btn-user btn-block" value="Đổi mật khẩu">
-                                                ';
-                                                                }
-                                                                ?>
-
-
-                                                                <hr>
-
-                                                            </form>
-                                                            <a href="index.php?quanli=nhapmaxacnhan" class="text-danger">Quên mật khẩu?</a>
-                                                        <?php
-                                                        }
-
-                                                        ?>
-
-
-
-
-
-
-                                                        <div class="text-center">
-                                                            <a href="index.php">Trở lại </a>
-                                                        </div>
-
-                                                    </div>
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-xl-6 col-lg-6 col-md-8">
+                            <div class="card o-hidden border-0 shadow-lg mb-5">
+                                <div class="card-body p-0">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="p-5">
+                                                <div class="text-center">
+                                                    <h1 class="h4 mb-2">Đổi mật khẩu</h1>
                                                 </div>
+
+                                                <p class="h6 text-dark mb-4 text-center">Vui lòng nhập đầy đủ thông tin cần thay đổi</p>
+                                                <?php
+                                                if ($errors != '') {
+                                                    echo '<div class="alert alert-danger p-2">' . $errors . '</div>';
+                                                } elseif ($thongBao != '') {
+                                                    echo '<div class="alert alert-success p-2">' . $thongBao . '</div>';
+                                                }
+                                                ?>
+
+                                                <form action="" method="post">
+                                                    <div class="form-group">
+                                                        <label>Email</label>
+                                                        <input type="email" value="<?php echo htmlspecialchars($tendangnhap); ?>" disabled class="form-control">
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label>Mật khẩu cũ</label>
+                                                        <input type="password" name="matkhaucu" class="form-control" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label>Mật khẩu mới</label>
+                                                        <input type="password" name="matkhaumoi_1" class="form-control" required minlength="4">
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label>Nhập lại mật khẩu mới</label>
+                                                        <input type="password" name="matkhaumoi_2" class="form-control" required minlength="4">
+                                                    </div>
+
+                                                    <?php
+                                                    if ($thongBao != '') {
+                                                        echo '<a href="logout.php" class="btn btn-primary btn-block">Đăng nhập lại</a>';
+                                                    } else {
+                                                        echo '<input type="submit" name="doimatkhau" class="btn btn-primary btn-block" value="Đổi mật khẩu">';
+                                                    }
+                                                    ?>
+                                                </form>
+
+                                                <div class="text-center mt-3">
+                                                    <a href="index.php">Trở lại</a>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
-
                             </div>
                         </div>
-
                     </div>
-
-
-
                 </div>
-                <!-- /.container-fluid -->
-
-
 
             </div>
-            <!-- End of Main Content -->
-
-            <?php
-            include('./common/footer.php')
-            ?>
-
         </div>
-        <!-- End of Content Wrapper -->
 
+        <?php include('./common/footer.php'); ?>
     </div>
-    <!-- End of Page Wrapper -->
+</div>
 
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
-
-    <?php
-    include('./common/modal.php')
-    ?>
-
-
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <!-- Bootstrap JS -->
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
+<a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+<?php include('./common/modal.php'); ?>
 </body>
-
 </html>
