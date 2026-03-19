@@ -25,7 +25,7 @@
  }
 
  .cd-dropdown-trigger::before,
- .cd-dropdown-trigger::after {
+ .cd-dropdown-trigger::after { 
    content: '';
    position: absolute;
    top: 50%;

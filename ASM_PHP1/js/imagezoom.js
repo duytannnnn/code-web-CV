@@ -24,7 +24,7 @@
       $this = $(this),
       imagezoomCursor = $('.imagezoom-cursor'),
       imagezoomView = $('.imagezoom-view'),
-      $(document).on('mouseenter',$this.selector,function(e){
+      $(document).on('mouseenter',$this.selector,function(e){ 
         var data = $(this).data();
         settings = $.extend({},defaults,options,data),
         offset = $(this).offset(),

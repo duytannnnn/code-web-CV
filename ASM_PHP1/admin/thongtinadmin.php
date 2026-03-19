@@ -359,7 +359,7 @@ if (!$row_user) {
             });
         });
     </script>
-</body>
+</body> 
 </html>
 
 <?php ob_end_flush(); ?>

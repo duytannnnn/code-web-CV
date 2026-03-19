@@ -26,7 +26,7 @@ if (isset($_POST['themsanpham'])) {
     $allowedSize = 2 * 1024 * 1024; // 2 MB
     $fileSize = $_FILES['hinhanh']['size'];
     if ($fileSize > $allowedSize) {
-        $error_message = "Kích thước ảnh quá lớn. Vui lòng tải lên ảnh có kích thước nhỏ hơn 2 MB.";
+        $error_message = "Kích thước ảnh quá lớn. Vui lòng tải lên ảnh có kích thước nhỏ hơn 2 MB."; 
     }
 
     // Kiểm tra xem có thông báo lỗi nào không

@@ -11,7 +11,7 @@ include('../db/connect.php');
 <html lang="en">
 
 <?php
-    include('./common/head.php')
+    include('./common/head.php') 
 ?>
 
 <body id="page-top">

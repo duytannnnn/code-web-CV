@@ -42,7 +42,7 @@
 
 <body>
     
-    <div class="modal-body col-md-3 my-5 mx-auto border rounded">
+    <div class="modal-body col-md-3 my-5 mx-auto border rounded"> 
         <form action="" method="post">
             <h3 class="text-center text-danger">Đăng nhập Admin</h3>
             <div class="form-group">

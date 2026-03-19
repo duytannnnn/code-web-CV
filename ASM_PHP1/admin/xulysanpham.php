@@ -23,7 +23,7 @@ if (isset($_POST['themsanpham'])) {
     $allowedFormats = array('jpg', 'jpeg', 'png', 'gif', 'webp');
     $fileExt = strtolower(pathinfo($hinhanh, PATHINFO_EXTENSION));
     if (!in_array($fileExt, $allowedFormats)) {
-        $error_message = "Chỉ cho phép tải lên các định dạng JPG, JPEG, PNG và GIF.";
+        $error_message = "Chỉ cho phép tải lên các định dạng JPG, JPEG, PNG và GIF."; 
     }
 
     // Xác thực kích thước hình ảnh (tính bằng byte)
@@ -266,8 +266,8 @@ if (isset($_GET['xoa'])) {
                                             </td>
                                             <td><?php echo $row_sanpham['product_quantity'] ?></td>
                                             <td><?php echo $row_sanpham['category_name'] ?></td>
-                                            <td><?php echo number_format($row_sanpham['product_price']) . "đ" ?></td>
-                                            <td><?php echo number_format($row_sanpham['product_discount']) . "đ" ?></td>
+                                            <td><?php echo number_format((float)$row_sanpham['product_price']) . "đ" ?></td>
+                                            <td><?php echo number_format((float)$row_sanpham['product_discount']) . "đ" ?></td>
                                             <td>
                                                 <!-- <div class="d-flex"> -->
                                                 <!-- echo ra id để xóa và cập nhật -->

@@ -11,7 +11,7 @@ $errors = "";
 $result = "";
 if(isset($_POST['create_acount'])) {
     $name = $_POST['name_admin'];
-	$email = $_POST['email_admin'];
+	$email = $_POST['email_admin']; 
 	$phone = $_POST['phone_admin'];
 	$address = $_POST['address_admin'];
 	$password = $_POST['password_admin'];

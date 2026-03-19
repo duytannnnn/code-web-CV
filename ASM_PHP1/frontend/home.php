@@ -127,8 +127,11 @@
                                                         </a>
                                                     </h4>
                                                     <div class="info-product-price my-2">
-                                                        <span class="item_price"><?php echo number_format($row_product['product_discount']) . ".đ" ?></span>
-                                                        <del><?php echo number_format($row_product['product_price']) . ".đ" ?></del>
+                                                        <span class="item_price text-danger font-weight-bold">
+                                                            <?php echo number_format((float)$row_product['product_discount']) . 'đ'; ?>
+                                                        </span>
+
+                                                        <del><?php echo number_format((float)$row_product['product_price']) . "đ" ?></del>
                                                     </div>
                                                     <div class="snipcart-details top_brand_home_details item_add single-item hvr-outline-out">
                                                         <form action="?quanli=giohang" method="post" id="addToCartForm">
@@ -238,7 +241,7 @@
                                                 <?php echo $row_product_sidebar['product_name'] ?>
                                             </a><br>
                                             <a href="" class="price-mar mt-2">
-                                                <?php echo number_format($row_product_sidebar['product_discount']) . '.đ' ?>
+                                                <?php echo number_format((float)$row_product_sidebar['product_discount']) . '.đ' ?>
                                             </a>
                                         </div>
                                     </div>

@@ -24,7 +24,7 @@ if (isset($_GET['xoakhang'])) {
     <div class="d-flex justify-content-center align-content-center bg-light fixed-top">
         <nav class="navbar navbar-expand-lg navbar-light">
             <div class="container-fluid">
-                <h2><a class="navbar-brand" href="#">Dashboard</a></h2>
+                <h2><a class="navbar-brand" href="#">Dashboard</a></h2> 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">

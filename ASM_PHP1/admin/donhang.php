@@ -12,7 +12,7 @@ if (isset($_GET['xac_madonhang'])) {
 }
 
 if (isset($_GET['huy_madonhang'])) {
-    $maDonHang = $_GET['huy_madonhang'];
+    $maDonHang = $_GET['huy_madonhang']; 
 
     $sql_update_donhang = mysqli_query($mysqli, "UPDATE donhang SET trangThai = 2
         WHERE mahang = '$maDonHang' ");

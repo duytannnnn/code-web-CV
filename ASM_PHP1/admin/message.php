@@ -20,7 +20,7 @@ include('../db/connect.php');
 
         <!-- sidebar -->
         <?php
-        include('./common/sidebar.php');
+        include('./common/sidebar.php'); 
         ?>
 
         <!-- Content Wrapper -->

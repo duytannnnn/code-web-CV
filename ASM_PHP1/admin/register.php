@@ -22,7 +22,7 @@ if (
     $user_phone = mysqli_real_escape_string($mysqli, htmlspecialchars($_POST['user_phone']));
     $user_address = mysqli_real_escape_string($mysqli, htmlspecialchars($_POST['user_address']));
     $password = htmlspecialchars($_POST['password']);
-    $repassword = htmlspecialchars($_POST['repassword']);
+    $repassword = htmlspecialchars($_POST['repassword']); 
 
     // Check if email already exists
     $check_email_sql = "SELECT * FROM `quanly_taikhoan` WHERE `user_email` = '$user_email'";

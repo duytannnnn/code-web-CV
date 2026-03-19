@@ -22,7 +22,7 @@ elseif (isset($_POST['capnhat'])) {
     $tendanhmuc = $_POST['tendanhmuc'];
     $id_danhmuc = $_POST['id_danhmuc'];
     $sql_update = mysqli_query($mysqli, "UPDATE tbl_category SET category_name = '$tendanhmuc' WHERE category_id = '$id_danhmuc'");
-    header('Location:xulydanhmuc.php');
+    header('Location:xulydanhmuc.php'); 
 }
 // Xóa
 if (isset($_GET['xoa'])) {

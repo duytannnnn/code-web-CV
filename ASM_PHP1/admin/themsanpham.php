@@ -23,7 +23,7 @@ if (isset($_POST['themsanpham'])) {
     $fileExt = strtolower(pathinfo($hinhanh, PATHINFO_EXTENSION));
     if (!in_array($fileExt, $allowedFormats)) {
         $error_message = "Chỉ cho phép tải lên các định dạng JPG, JPEG, PNG và GIF.";
-    }
+    } 
 
     // Xác thực kích thước hình ảnh (tính bằng byte)
     $allowedSize = 2 * 1024 * 1024; // 2 MB

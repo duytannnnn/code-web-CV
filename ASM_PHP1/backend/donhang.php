@@ -28,7 +28,7 @@ include('../db/connect.php');
                 <h2>
                     <a href="../index.php" class="btn btn-success btn-rounded mr-2">
                         Trở lại shop
-                    </a>
+                    </a> 
                 </h2>
                 <h2><a class="navbar-brand" href="#">Dashboard</a></h2>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">

@@ -22,7 +22,7 @@ include('../db/connect.php');
 
     
     if(isset($_GET['huy_xacnhan_madonhang'])) { 
-        $maDonHang = $_GET['huy_xacnhan_madonhang'];
+        $maDonHang = $_GET['huy_xacnhan_madonhang']; 
         
         $sql_update_donhang = mysqli_query($mysqli, "UPDATE donhang SET trangThai = 0
         WHERE mahang = '$maDonHang' ");

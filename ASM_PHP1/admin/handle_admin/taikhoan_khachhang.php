@@ -12,8 +12,8 @@
     include('../common/head.php')
 ?>
 
-<body id="page-top">
-
+<body id="page-top"> 
+ 
     <!-- Page Wrapper -->
     <div id="wrapper">
 
